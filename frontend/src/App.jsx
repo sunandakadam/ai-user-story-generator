@@ -2,6 +2,8 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
+  const MAX_CHARACTERS = 500;
+
   const [requirement, setRequirement] = useState("");
   const [generatedStory, setGeneratedStory] = useState("");
   const [error, setError] = useState("");
@@ -16,10 +18,13 @@ function App() {
     }
 
     setError("");
-
-    // Temporary output.
-    // Later, Spring Boot and Gemini AI will generate this.
     setGeneratedStory(requirement.trim());
+  };
+
+  const handleClear = () => {
+    setRequirement("");
+    setGeneratedStory("");
+    setError("");
   };
 
   return (
@@ -27,8 +32,7 @@ function App() {
       <h1>AI User Story Generator</h1>
 
       <p className="subtitle">
-        Convert business requirements into user stories
-        using AI.
+        Convert business requirements into user stories using AI.
       </p>
 
       <form onSubmit={handleGenerate}>
@@ -39,6 +43,7 @@ function App() {
         <textarea
           id="requirement"
           rows="5"
+          maxLength={MAX_CHARACTERS}
           placeholder="Example: Customer should be able to download invoices."
           value={requirement}
           onChange={(event) => {
@@ -47,11 +52,29 @@ function App() {
           }}
         />
 
-        {error && <p className="error" role="alert">{error}</p>}
+        <div className="character-counter">
+          {requirement.length} / {MAX_CHARACTERS} characters
+        </div>
 
-        <button type="submit">
-          Generate User Story
-        </button>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <div className="button-group">
+          <button type="submit" className="generate-btn">
+            Generate User Story
+          </button>
+
+          <button
+            type="button"
+            className="clear-btn"
+            onClick={handleClear}
+          >
+            Clear
+          </button>
+        </div>
       </form>
 
       {generatedStory && (

@@ -68,3 +68,33 @@ button:hover {
 .result h2 {
   color: #1d4ed8;
 }
+.character-counter {
+  text-align: right;
+  font-size: 13px;
+  color: #666;
+  margin-top: -8px;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+}
+
+.generate-btn {
+  flex: 2;
+}
+
+.clear-btn {
+  flex: 1;
+  background-color: #6b7280;
+}
+
+.clear-btn:hover {
+  background-color: #4b5563;
+}
+
+@media (max-width: 480px) {
+  .button-group {
+    flex-direction: column;
+  }
+}
