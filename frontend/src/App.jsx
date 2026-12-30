@@ -5,7 +5,7 @@ function App() {
   const MAX_CHARACTERS = 500;
 
   const [requirement, setRequirement] = useState("");
-  const [generatedStory, setGeneratedStory] = useState("");
+  const [generatedStory, setGeneratedStory] = useState(null);
   const [error, setError] = useState("");
 
   const handleGenerate = (event) => {
@@ -13,17 +13,37 @@ function App() {
 
     if (!requirement.trim()) {
       setError("Please enter a requirement.");
-      setGeneratedStory("");
+      setGeneratedStory(null);
       return;
     }
 
     setError("");
-    setGeneratedStory(requirement.trim());
+
+    // Temporary sample response.
+    // Later, this will come from Spring Boot + Gemini AI.
+    const sampleResponse = {
+      userStory:
+        `As a user, I want ${requirement.trim()} so that I can complete my task.`,
+
+      acceptanceCriteria: [
+        "The user can access the required functionality.",
+        "The system processes the request successfully.",
+        "An appropriate message is displayed if the operation fails."
+      ],
+
+      testCases: [
+        "Verify the functionality works with valid input.",
+        "Verify the system handles invalid input.",
+        "Verify the expected result is displayed."
+      ]
+    };
+
+    setGeneratedStory(sampleResponse);
   };
 
   const handleClear = () => {
     setRequirement("");
-    setGeneratedStory("");
+    setGeneratedStory(null);
     setError("");
   };
 
@@ -79,8 +99,22 @@ function App() {
 
       {generatedStory && (
         <div className="result">
-          <h2>Your Requirement</h2>
-          <p>{generatedStory}</p>
+          <h2>Generated User Story</h2>
+          <p>{generatedStory.userStory}</p>
+
+          <h3>Acceptance Criteria</h3>
+          <ol>
+            {generatedStory.acceptanceCriteria.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ol>
+
+          <h3>Test Cases</h3>
+          <ol>
+            {generatedStory.testCases.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ol>
         </div>
       )}
     </div>

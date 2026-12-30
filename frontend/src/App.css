@@ -98,3 +98,33 @@ button:hover {
     flex-direction: column;
   }
 }
+.result {
+  margin-top: 25px;
+  padding: 24px;
+  background: #eff6ff;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+}
+
+.result h2 {
+  color: #1d4ed8;
+  margin-top: 0;
+}
+
+.result h3 {
+  color: #1e40af;
+  margin-top: 20px;
+}
+
+.result ol {
+  padding-left: 22px;
+}
+
+.result li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.result p {
+  line-height: 1.6;
+}
